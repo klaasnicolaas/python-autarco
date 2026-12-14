@@ -8,7 +8,7 @@ from typing import Any
 
 from mashumaro import DataClassDictMixin, field_options
 from mashumaro.config import BaseConfig
-from mashumaro.mixins.orjson import DataClassORJSONMixin
+from mashumaro.mixins.json import DataClassJSONMixin
 from mashumaro.types import SerializationStrategy
 
 
@@ -25,7 +25,7 @@ class DateStrategy(SerializationStrategy):
 
 
 @dataclass
-class PowerResponse(DataClassORJSONMixin):
+class PowerResponse(DataClassJSONMixin):
     """Object representing an Power Response model from the API."""
 
     inverters: dict[str, Inverter]
@@ -33,21 +33,21 @@ class PowerResponse(DataClassORJSONMixin):
 
 
 @dataclass
-class EnergyResponse(DataClassORJSONMixin):
+class EnergyResponse(DataClassJSONMixin):
     """Object representing an Energy Response model response from the API."""
 
     stats: Stats
 
 
 @dataclass
-class AccountResponse(DataClassORJSONMixin):
+class AccountResponse(DataClassJSONMixin):
     """Object representing an Account Response model from the API."""
 
     sites: list[AccountSite] = field(metadata=field_options(alias="data"))
 
 
 @dataclass
-class AccountSite(DataClassORJSONMixin):
+class AccountSite(DataClassJSONMixin):
     """Object representing an Account Site model response from the API."""
 
     site_id: int
@@ -58,7 +58,7 @@ class AccountSite(DataClassORJSONMixin):
 
 
 @dataclass
-class Inverter(DataClassORJSONMixin):
+class Inverter(DataClassJSONMixin):
     """Object representing an Inverter model response from the API."""
 
     serial_number: str = field(metadata=field_options(alias="sn"))
@@ -107,7 +107,7 @@ class Battery(DataClassDictMixin):
 
 
 @dataclass
-class Graphs(DataClassORJSONMixin):
+class Graphs(DataClassJSONMixin):
     """Object representing Graphs model from the API."""
 
     pv_power: dict[str, dict[datetime, int | None]] | None = None
@@ -115,7 +115,7 @@ class Graphs(DataClassORJSONMixin):
 
 
 @dataclass
-class Stats(DataClassORJSONMixin):
+class Stats(DataClassJSONMixin):
     """Object representing the Stats model from the API."""
 
     graphs: Graphs
@@ -151,7 +151,7 @@ class Stats(DataClassORJSONMixin):
 
 
 @dataclass
-class Site(DataClassORJSONMixin):
+class Site(DataClassJSONMixin):
     """Object representing an Site model response from the API."""
 
     class Config(BaseConfig):
@@ -183,7 +183,7 @@ class Site(DataClassORJSONMixin):
 
 
 @dataclass
-class Address(DataClassORJSONMixin):
+class Address(DataClassJSONMixin):
     """Object representing an Address model response from the API."""
 
     street: str | None = field(
